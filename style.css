@@ -1,0 +1,27 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:30px 12px;font-family:Quicksand,sans-serif;color:#a3195b;background-color:#fff0f6;background-image:linear-gradient(90deg,#ff6fae55 50%,transparent 0),linear-gradient(#ff6fae55 50%,transparent 0);background-size:64px 64px;animation:gingham 3s linear infinite}
+@keyframes gingham{to{background-position:64px 64px}}
+.cane{position:fixed;left:0;right:0;height:22px;background:repeating-linear-gradient(45deg,#e8246f 0 20px,#fff 20px 40px);animation:cane 1.5s linear infinite}
+.top{top:0}.bottom{bottom:0}
+@keyframes cane{to{background-position:56.57px 0}}
+h1{text-align:center;font:clamp(1.8rem,6vw,3.6rem)/1.3 'Cherry Bomb One',cursive;color:#e8246f;background:#fff;padding:10px 24px;border:4px dashed #ff8fbe;border-radius:40px;animation:jelly 2s ease-in-out infinite}
+@keyframes jelly{30%{scale:1.05 .95}60%{scale:.97 1.04}}
+main{--size:min(92vw,62vh);position:relative;width:var(--size);height:var(--size);display:grid;place-items:center;border-radius:50%;background:radial-gradient(#fff 30%,#ffd3e6 60%,transparent 72%)}
+.ring{position:absolute;inset:6%;border:3px dotted #e8246f;border-radius:50%;animation:spin 18s linear infinite}
+.ring.inner{inset:23%;animation-duration:11s;animation-direction:reverse}
+.ring span{position:absolute;translate:-50% -50%;font-size:calc(var(--size)*.08)}
+.ring span b{display:block;animation:spin 18s linear infinite reverse}
+.inner span b{animation-duration:11s;animation-direction:normal}
+@keyframes spin{to{rotate:360deg}}
+#gift{font-size:calc(var(--size)*.24);background:none;border:0;cursor:pointer;z-index:1;animation:pulse 1s ease-in-out infinite alternate;filter:drop-shadow(0 0 18px #ff3d8b)}
+@keyframes pulse{from{scale:1;rotate:-8deg}to{scale:1.2;rotate:8deg}}
+#gift.open{animation:pop .7s ease-in forwards}
+@keyframes pop{to{scale:2.5;rotate:360deg;opacity:0}}
+.hint{font-size:1.2rem;background:#fff;padding:6px 18px;border-radius:30px;animation:jelly 1.2s infinite}
+dialog{margin:auto;width:min(92vw,520px);padding:24px;text-align:center;color:#6d1847;border:10px solid transparent;border-radius:24px;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,#e8246f 0 14px,#ffc2da 14px 28px) border-box}
+dialog[open]{animation:drop .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{from{translate:0 -100vh;rotate:-15deg}}
+dialog::backdrop{background:#a3195b88}
+h2{font:1.7rem 'Cherry Bomb One',cursive;color:#e8246f}
+#msg{max-height:50vh;overflow-y:auto;margin:16px 0;line-height:1.8;text-align:left}
+#close{font:600 1rem Quicksand,sans-serif;padding:10px 26px;border:0;border-radius:30px;background:#e8246f;color:#fff;cursor:pointer}
